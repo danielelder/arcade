@@ -33,6 +33,13 @@ SERVICES=(
   man-db.service
   man-db.timer
   dpkg-db-backup.timer
+  rpi-eeprom-update.service
+  cloud-init-main.service
+  cloud-init-local.service
+  cloud-init-network.service
+  cloud-config.service
+  cloud-final.service
+  e2scrub_reap.service
 )
 
 for unit in "${SERVICES[@]}"; do
