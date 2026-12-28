@@ -2,7 +2,9 @@
 
 ## Requirements
 
+Raspberry Pi 4.
 32gb microSD card.
+Zero delay USB encoder.
 
 ## Raspberry Pi OS
 
@@ -57,7 +59,7 @@ Get the name of the USB drive
 lsblk
 ```
 
-Look for a name like `sda - sda1`
+Look for a name like `sda1`
 
 #### Create mount point
 ```
@@ -93,32 +95,32 @@ Configure the controls to match the original arcade machine
 
 Press 'Escape' to exit the game and save the settings.
 
-
-Run
-```
-sudo loginctl enable-linger user
-```
-
 ### Set mame to auto boot
 
-Create mame-arcade.service
+1. Create mame-arcade.service
 
 ```
 sudo nano /etc/systemd/system/mame-arcade.service
 ```
 
-Setup permissions
+2. Keep systemd background session alive
+
+```
+sudo loginctl enable-linger user
+```
+
+3. Setup permissions
 
 ```
 sudo usermod -aG video,render,input,audio $USER
 ```
 
-Mask tty1 service
+4. Mask tty1 service
 ```
 sudo systemctl mask getty@tty1.service
 ```
 
-Enable it
+5. Enable it
 
 ```
 sudo systemctl enable mame-arcade.service
@@ -126,27 +128,32 @@ sudo systemctl enable mame-arcade.service
 
 ### Configure silent boot
 
-Once everything is setup and running turn off all message text on srtartup
+Turn off all message text and cursor on startup
 
-Edit cmdline.txt
+1. Edit cmdline.txt
 
 ```
 sudo nano /boot/firmware/cmdline.txt
 ```
 
-1. Change `console=tty1' to `console=tty3`
+Change `console=tty1' to `console=tty3`
 
-2. Add the following options to the end of the existing command line options
+Add the following options to the end of the existing command line options
 
 ```
-quiet loglevel=0 logo.nologo systemd.show_status=false udev.log_level=0
+quiet loglevel=0 logo.nologo systemd.show_status=false udev.log_level=0 vt.global_cursor_default=0
 ```
+
 Save and exit.
 
+
+2. Edit config.txt
 
 ```
 sudo nano /boot/firmware/config.txt
 ```
+
+Add the following options:
 
 ```
 [all]
