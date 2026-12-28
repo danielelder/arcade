@@ -1,0 +1,17 @@
+[Unit]
+Description=Mame Launcher
+After=systemd-user-sessions.service sound.target
+
+[Service]
+User=user
+WorkingDirectory=/home/user
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+TTYPath=/dev/tty1
+StandardInput=tty
+StandardOutput=null
+StandardError=null
+SendSIGHUP=no
+ExecStart=/usr/games/mame -skip_gameinfo -nowindow <mame_rom_name>
+
+[Install]
+WantedBy=multi-user.target
