@@ -1,12 +1,32 @@
 # Arcade
 
-## Install Raspberry Pi OS Lite
+## Requirements
 
-Update installed packages
+32gb microSD card.
+
+## Raspberry Pi OS
+
+### Install Pi OS Lite
+
+Use the raspberry Pi imager to install Raspberry Pi OS Lite onto the microSD card. 
+
+### Update OS
+
+Update installed packages to ensure everything is up to date before starting.
 
 ```
 sudo apt update && sudo apt upgrade -y
 ```
+
+### Enable auto login
+
+Run the raspberry Pi configuration tool
+
+```
+sudo raspi-config
+```
+
+Enable `Auto Login` under `System Options`
 
 ## MAME
 
