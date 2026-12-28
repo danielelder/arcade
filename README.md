@@ -92,3 +92,67 @@ Press `Tab` to access the menu.
 Configure the controls to match the original arcade machine
 
 Press 'Escape' to exit the game and save the settings.
+
+
+Run
+```
+sudo loginctl enable-linger user
+```
+
+### Set mame to auto boot
+
+Create mame-arcade.service
+
+```
+sudo nano /etc/systemd/system/mame-arcade.service
+```
+
+Setup permissions
+
+```
+sudo usermod -aG video,render,input,audio $USER
+```
+
+Mask tty1 service
+```
+sudo systemctl mask getty@tty1.service
+```
+
+Enable it
+
+```
+sudo systemctl enable mame-arcade.service
+```
+
+### Configure silent boot
+
+Once everything is setup and running turn off all message text on srtartup
+
+Edit cmdline.txt
+
+```
+sudo nano /boot/firmware/cmdline.txt
+```
+
+1. Change `console=tty1' to `console=tty3`
+
+2. Add the following options to the end of the existing command line options
+
+```
+quiet loglevel=0 logo.nologo systemd.show_status=false udev.log_level=0
+```
+Save and exit.
+
+
+```
+sudo nano /boot/firmware/config.txt
+```
+
+```
+[all]
+disable_splash=1
+boot_delay=0
+initial_turbo=30
+disable_poe_fan=1
+```
+
