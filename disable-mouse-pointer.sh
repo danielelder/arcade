@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SERVICE_NAME="${1:-mame.service}"
+SERVICE_NAME="${1:-mame-arcade.service}"
 
 if [ "$EUID" -ne 0 ]; then
   echo "Please run with sudo: sudo bash $0"
