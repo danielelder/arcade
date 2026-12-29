@@ -32,6 +32,7 @@ Mask this with:
 
 Disable it by creating a noswap.conf file:
 
+sudo mkdir -p /etc/rpi/swap.conf.d
 sudo nano /etc/rpi/swap.conf.d/noswap.conf
 
 ```
