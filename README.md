@@ -30,6 +30,14 @@ sudo raspi-config
 
 Enable `Auto Login` under `System Options`
 
+## X11
+
+Install X11
+
+```
+sudo apt install --no-install-recommends xserver-xorg xserver-xorg-legacy xinit
+```
+
 ## MAME
 
 ### Install Mame
@@ -157,9 +165,12 @@ Add the following options:
 
 ```
 [all]
+dtoverlay=disable-wifi
+dtoverlay=disable-bt
 disable_splash=1
+disable_poe_fan=1
+force_eeprom_read=0
 boot_delay=0
 initial_turbo=30
-disable_poe_fan=1
 ```
 
