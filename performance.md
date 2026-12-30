@@ -1,5 +1,7 @@
 # Performance
 
+## Optimise systemd services
+
 **systemd-analyze time**
 
 ```
@@ -38,4 +40,22 @@ sudo nano /etc/rpi/swap.conf.d/noswap.conf
 ```
 [Main]
 Mechanism=none
+```
+
+## Optimise config.txt
+
+```
+sudo nano /boot/firmware/config.txt
+```
+
+Add the following options:
+
+```
+[all]
+dtoverlay=disable-wifi
+dtoverlay=disable-bt
+disable_poe_fan=1
+force_eeprom_read=0
+boot_delay=0
+initial_turbo=30
 ```
