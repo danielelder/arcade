@@ -34,3 +34,24 @@ dtoverlay=disable-bt
 disable_poe_fan=1
 initial_turbo=30
 ```
+
+## Enable Overlay
+
+```
+sudo raspi-config
+```
+
+Select:
+
+```
+4 - Performance Options
+```
+
+Enable overlay:
+
+```
+P2 Overlay File System
+```
+
+Select 'Yes' to Write protect the root partition.
+
