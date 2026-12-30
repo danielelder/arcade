@@ -133,7 +133,7 @@ Turn off all message text and cursor on startup
 sudo nano /boot/firmware/cmdline.txt
 ```
 
-Change `console=tty1' to `console=tty3`
+Change `console=tty1` to `console=tty3`
 
 Add the following options to the end of the existing command line options
 
