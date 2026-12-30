@@ -55,3 +55,10 @@ P2 Overlay File System
 
 Select 'Yes' to Write protect the root partition.
 
+**Reboot**
+
+Check that overlay is running
+
+```
+mount | grep overlay
+```
