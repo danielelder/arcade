@@ -2,12 +2,13 @@
 
 ## Optimise systemd services
 
-**systemd-analyze time**
+Run: **systemd-analyze time**
 
 ```
 Startup finished in 2.308s (kernal) + 15.448s (userspace) = 17.756s
 ```
-**systemd-analyze blame**
+
+Run: **systemd-analyze blame**
 
 ```
 5.984s NetworkManager-wait-online.service
@@ -16,31 +17,7 @@ Startup finished in 2.308s (kernal) + 15.448s (userspace) = 17.756s
  601ms rpi-eeprom-update.service
 ...
 ```
-Disable these with:
-
-**sudo systemctl disable --now <name.service>**
-
-```
- 598ms e2scrub_reap.service
-```
-Mask this with:
-
-**sudo systemctl mask e2scrub_reap.service**
-**sudo systemctl disable --now e2scrub_all.timer**
-
-```
-1.375s rpi-resize-swap-file.service
-```
-
-Disable it by creating a noswap.conf file:
-
-sudo mkdir -p /etc/rpi/swap.conf.d
-sudo nano /etc/rpi/swap.conf.d/noswap.conf
-
-```
-[Main]
-Mechanism=none
-```
+Disable these with: **sudo systemctl disable --now <name.service>**
 
 ## Optimise config.txt
 
