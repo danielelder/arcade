@@ -11,7 +11,7 @@ StandardInput=tty
 StandardOutput=null
 StandardError=null
 SendSIGHUP=no
-ExecStart=/usr/games/mame -skip_gameinfo -nowindow <mame_rom_name>
+ExecStart=xinit /usr/games/mame -video accel -videodriver x11 -renderdriver opengles -effect scanlines -skip_gameinfo -- -nocursor
 
 [Install]
 WantedBy=multi-user.target
