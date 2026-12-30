@@ -55,7 +55,5 @@ Add the following options:
 dtoverlay=disable-wifi
 dtoverlay=disable-bt
 disable_poe_fan=1
-force_eeprom_read=0
-boot_delay=0
 initial_turbo=30
 ```
