@@ -39,7 +39,6 @@ SERVICES=(
   cloud-init-network.service
   cloud-config.service
   cloud-final.service
-  e2scrub_reap.service
 )
 
 for unit in "${SERVICES[@]}"; do
