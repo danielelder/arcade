@@ -2,9 +2,10 @@
 
 ## Requirements
 
-Raspberry Pi 4.
-32gb microSD card.
-Zero delay USB encoder.
+* Raspberry Pi 4.
+* 16gb microSD card.
+* Zero delay USB encoder.
+* Arcade Joysticks and buttons.
 
 ## Raspberry Pi OS
 
@@ -20,22 +21,12 @@ Update installed packages to ensure everything is up to date before starting.
 sudo apt update && sudo apt upgrade -y
 ```
 
-### Enable auto login
-
-Run the raspberry Pi configuration tool
-
-```
-sudo raspi-config
-```
-
-Enable `Auto Login` under `System Options`
-
 ## X11
 
 Install X11
 
 ```
-sudo apt install --no-install-recommends xserver-xorg xserver-xorg-legacy xinit
+sudo apt install --no-install-recommends xserver-xorg xserver-xorg-legacy xinit -y
 ```
 
 ## MAME
@@ -44,22 +35,32 @@ sudo apt install --no-install-recommends xserver-xorg xserver-xorg-legacy xinit
 
 Install Mame
 ```
-sudo apt install -y mame
+sudo apt install mame -y
 ```
 
 ### Generate configuration files
 
 ```
+mkdir .mame
+cd .mame
 mame -cc
 ```
 
-You should have the following files installed in the root of your home folder:
-
-* mame-ini
-* ui.ini
-* plugin-ini
-
 ### Add roms
+
+#### Create folder
+
+```
+mkdir ~/mame/roms
+```
+
+#### Create mount point
+
+```
+sudo  mkdir /media/usb
+```
+
+#### Mount the USB drive
 
 Get the name of the USB drive
 
@@ -67,13 +68,7 @@ Get the name of the USB drive
 lsblk
 ```
 
-Look for a name like `sda1`
-
-#### Create mount point
-```
-sudo  mkdir /media/usb
-```
-#### Mount the USB drive
+Mount USB drive (e.g. sda1)
 
 ```
 sudo mount /dev/sda1 /media/usb
@@ -83,12 +78,6 @@ sudo mount /dev/sda1 /media/usb
 
 ```
 cp /media/usb/<roms> ~/mame/roms/
-```
-
-#### Remove the USB drive
-
-```
-sudo umount /media/usb 
 ```
 
 ### Configure controls
@@ -105,10 +94,10 @@ Press 'Escape' to exit the game and save the settings.
 
 ### Set mame to auto boot
 
-1. Create mame-arcade.service
+1. Copy [mame-arcade.service](https://github.com/danielelder/arcade/blob/main/mame-arcade.service) to systemd directory
 
 ```
-sudo nano /etc/systemd/system/mame-arcade.service
+sudo cp /media/usb/mame-arcade.service /etc/systemd/system/mame-arcade.service
 ```
 
 2. Keep systemd background session alive
@@ -149,7 +138,7 @@ Change `console=tty1' to `console=tty3`
 Add the following options to the end of the existing command line options
 
 ```
-quiet loglevel=0 logo.nologo systemd.show_status=false udev.log_level=0 vt.global_cursor_default=0
+quiet loglevel=0 vt.global_cursor_default=0
 ```
 
 Save and exit.
@@ -165,12 +154,7 @@ Add the following options:
 
 ```
 [all]
-dtoverlay=disable-wifi
-dtoverlay=disable-bt
 disable_splash=1
-disable_poe_fan=1
-force_eeprom_read=0
-boot_delay=0
-initial_turbo=30
 ```
 
+Reboot
